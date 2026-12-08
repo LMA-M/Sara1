@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة تخرج سارة 🎓</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
+
+:root {
+  --pink: #f4cbd8;
+  --rose: #d987a5;
+  --dark: #654356;
+  --cream: #fffaf7;
+  --purple: #a99acb;
+  --gold: #e8c77d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Cairo', sans-serif;
+  color: var(--dark);
+  background:
+    radial-gradient(circle at 15% 15%, #f9e2e9 0, transparent 32%),
+    radial-gradient(circle at 85% 80%, #e9e3f7 0, transparent 35%),
+    linear-gradient(135deg, #fffaf7, #fff0f4);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+}
+
+.screen {
+  width: min(100%, 680px);
+  display: none;
+  text-align: center;
+  animation: appear .7s ease both;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(20px) scale(.98);}
+  to {opacity:1; transform:translateY(0) scale(1);}
+}
+
+.card {
+  position: relative;
+  padding: 35px 25px;
+  border: 1px solid #f3dce4;
+  border-radius: 30px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 18px 55px #b986a51c, 0 5px 15px #a57a8b12;
+  backdrop-filter: blur(12px);
+}
+
+.tag {
+  display: inline-block;
+  padding: 7px 17px;
+  border-radius: 30px;
+  color: #a65e7c;
+  background: #fce8ef;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: clamp(25px, 6vw, 39px);
+  line-height: 1.6;
+  margin: 8px 0 15px;
+}
+
+h2 {
+  font-size: clamp(21px, 5vw, 29px);
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+p {
+  line-height: 2;
+  color: #8b7180;
+  font-size: 15px;
+}
+
+button.primary {
+  padding: 13px 32px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #d987a5, #b985b8);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px #d987a54a;
+  transition: .25s;
+}
+
+button.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px #d987a55e;
+}
+
+button.secondary {
+  padding: 11px 24px;
+  border-radius: 15px;
+  color: #a76c86;
+  background: #f9e9ef;
+  font-weight: 700;
+  margin: 8px;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 4px;
+}
+
+.illustration {
+  width: 190px;
+  max-width: 65%;
+  margin: 0 auto 15px;
+  filter: drop-shadow(0 12px 12px #bd8ba533);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0) rotate(-2deg);}
+  50% {transform:translateY(-10px) rotate(2deg);}
+}
+
+.progress-wrap {
+  height: 8px;
+  width: 100%;
+  border-radius: 20px;
+  background: #f5e8ed;
+  margin: 20px 0 25px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  width: 0;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #d987a5, #b69bce);
+  transition: width .5s ease;
+}
+
+.answers {
+  display: grid;
+  gap: 13px;
+  margin: 25px 0 15px;
+}
+
+.answer {
+  width: 100%;
+  text-align: right;
+  padding: 17px 18px;
+  border: 1px solid #f0dce5;
+  border-radius: 18px;
+  color: #76566a;
+  background: #fffafb;
+  font-size: 15px;
+  transition: .25s;
+}
+
+.answer:hover {
+  background: #fff0f5;
+  border-color: #dc9db5;
+  transform: translateY(-2px);
+}
+
+.answer.selected {
+  background: #f8e5ed;
+  border-color: #d987a5;
+}
+
+.reply {
+  display: none;
+  margin: 20px 0;
+  padding: 17px;
+  border-radius: 17px;
+  background: #f5edf8;
+  color: #80638d;
+  line-height: 2;
+  animation: appear .5s ease;
+}
+
+.reply.show {
+  display: block;
+}
+
+.final-letter {
+  text-align: right;
+  background: #fffaf8;
+  border: 1px dashed #e6b6c8;
+  border-radius: 22px;
+  padding: 24px;
+  margin: 22px 0;
+  line-height: 2.3;
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+}
+
+.signature {
+  text-align: left;
+  color: #b16f8c;
+  font-weight: bold;
+  margin-top: 18px;
+}
+
+.cake {
+  width: 210px;
+  margin: 15px auto;
+  animation: float 3s ease-in-out infinite;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 9px;
+  height: 13px;
+  pointer-events: none;
+  z-index: 10;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: .2;
+  }
+}
+
+.sound-control {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  background: #ffffffc9;
+  color: #a66c87;
+  border: 1px solid #f0dce5;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  z-index: 20;
+}
+
+.decor {
+  position: fixed;
+  pointer-events: none;
+  opacity: .45;
+  font-size: 22px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.decor.one {top: 12%; right: 7%;}
+.decor.two {bottom: 13%; left: 7%; animation-delay: 1s;}
+.decor.three {top: 70%; right: 5%; animation-delay: 2s;}
+
+@media(max-width:480px) {
+  .card {padding: 28px 18px;}
+  .final-letter {font-size: 18px;}
+  .illustration {width: 160px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="sound-control" id="musicButton" onclick="toggleMusic()">
+  ♫ تشغيل الموسيقى
+</button>
+
+<div class="decor one">✦</div>
+<div class="decor two">♡</div>
+<div class="decor three">✧</div>
+
+<main id="app">
+
+<!-- شاشة البداية -->
+<section class="screen active" id="welcome">
+  <div class="card">
+
+    <svg class="illustration" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="110" cy="184" rx="75" ry="12" fill="#e9d3df"/>
+      <path d="M48 85 L110 48 L172 85 L110 120 Z" fill="#b69bce"/>
+      <path d="M48 85 L110 120 L110 137 L48 102 Z" fill="#927ba9"/>
+      <path d="M172 85 L110 120 L110 137 L172 102 Z" fill="#a38bbd"/>
+      <path d="M92 46 L110 24 L128 46 L110 57 Z" fill="#e6c77f"/>
+      <path d="M110 24 Q140 13 148 27 Q133 41 110 37" fill="#e6c77f"/>
+      <path d="M110 24 Q80 8 69 25 Q86 42 110 37" fill="#f0d999"/>
+      <circle cx="110" cy="48" r="5" fill="#fff1c4"/>
+      <path d="M65 142 Q110 112 155 142 L145 174 Q110 190 75 174 Z" fill="#f4cbd8"/>
+      <path d="M65 142 Q110 159 155 142" fill="none" stroke="#d987a5" stroke-width="4"/>
+      <path d="M83 153 Q110 165 137 153" fill="none" stroke="#fff" stroke-width="3"/>
+      <circle cx="42" cy="58" r="5" fill="#e8c77d"/>
+      <circle cx="180" cy="45" r="5" fill="#d987a5"/>
+      <path d="M35 115 l5 10 10 3 -10 4 -5 10 -4 -10 -10 -4 10 -3Z" fill="#e8c77d"/>
+      <path d="M184 119 l4 8 8 3 -8 3 -4 8 -3 -8 -8 -3 8 -3Z" fill="#d987a5"/>
+    </svg>
+
+    <span class="tag">A special day for you ♡</span>
+    <h1 id="welcomeTitle"></h1>
+    <p id="welcomeText"></p>
+    <button class="primary" onclick="startJourney()">ابدئي الرحلة ✨</button>
+
+  </div>
+</section>
+
+<!-- المراحل -->
+<section class="screen" id="journey">
+  <div class="card">
+    <span class="tag" id="stageTag"></span>
+    <div class="progress-wrap">
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <div style="font-size:45px" id="stageEmoji">📚</div>
+    <h2 id="question"></h2>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="reply" id="reply"></div>
+
+    <button class="primary" id="nextButton" onclick="nextStage()" style="display:none">
+      تابعي الرحلة ←
+    </button>
+  </div>
+</section>
+
+<!-- النهاية -->
+<section class="screen" id="ending">
+  <div class="card">
+
+    <span class="tag">The beginning of a new chapter ♡</span>
+
+    <div class="cake">
+      <svg viewBox="0 0 220 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="110" cy="165" rx="88" ry="15" fill="#ead8df"/>
+        <path d="M30 105 Q110 85 190 105 L180 153 Q110 173 40 153 Z" fill="#f3d8df"/>
+        <path d="M30 105 Q110 125 190 105 L190 123 Q110 144 30 123 Z" fill="#fff"/>
+        <path d="M30 105 Q48 87 65 102 Q85 84 102 101 Q123 83 140 101 Q164 84 190 105 Q110 129 30 105" fill="#fffaf7"/>
+        <path d="M57 69 Q110 55 163 69 L163 108 Q110 123 57 108 Z" fill="#f6e8e9"/>
+        <path d="M57 69 Q110 85 163 69 L163 84 Q110 101 57 84 Z" fill="#fff"/>
+        <path d="M80 66 L80 40 M110 62 L110 31 M140 66 L140 40" stroke="#d987a5" stroke-width="4" stroke-linecap="round"/>
+        <path d="M76 40 Q68 30 80 23 Q91 31 80 40 M106 31 Q98 21 110 14 Q121 22 110 31 M136 40 Q128 30 140 23 Q151 31 140 40" fill="#e8c77d"/>
+        <path d="M50 115 Q60 123 70 115 M95 125 Q110 133 125 125 M150 115 Q160 123 170 115" stroke="#d987a5" stroke-width="4" fill="none"/>
+        <path d="M70 95 Q78 85 86 95 M134 95 Q142 85 150 95" stroke="#d987a5" stroke-width="3" fill="none"/>
+      </svg>
+    </div>
+
+    <h1 id="endingTitle"></h1>
+    <p id="endingSubtitle"></p>
+
+    <div class="final-letter">
+      <h2 id="letterTitle" style="text-align:center"></h2>
+      <div id="letterParagraphs"></div>
+      <div class="signature" id="signature"></div>
+    </div>
+
+    <button class="primary" onclick="celebrate()">🎉 احتفلي من جديد</button>
+    <button class="secondary" onclick="restartJourney()">إعادة الرحلة ↻</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* =====================================================
+   CONTENT
+   عدّلي جميع الأسئلة والاختيارات والرسائل من هنا فقط
+===================================================== */
+
+const CONTENT = {
+
+  graduateName: "سارة",
+  senderName: "بكل الحب ♡",
+
+  welcome: {
+    title: "أخيراً وصلنا لخط النهاية يا سارة! 🎓✨",
+    text: "قبل ما تفتحين رسالة التخرج، خلينا نسترجع شوي من ذكريات الجامعة... مستعدة؟"
+  },
+
+  stages: [
+    {
+      title: "المرحلة الأولى | أيام الاختبارات",
+      emoji: "☕",
+      question: "تتذكرين ليالي الفاينل والضغط؟ وش كان منقذكِ الأول وقت المذاكرة؟",
+      answers: [
+        {
+          text: "القهوة والسهر لآخر لحظة ☕",
+          reply: "والقهوة تشهد إنكِ قدّها وقدود! كل ليلة سهر كانت تقرّبك من حلمك أكثر."
+        },
+        {
+          text: "التخطيط والملخصات المرتبة 📑",
+          reply: "الترتيب سر النجاح من يومكِ! حتى أصعب الأيام عرفتي كيف تتجاوزينها."
+        }
+      ]
+    },
+
+    {
+      title: "المرحلة الثانية | تحديات الجامعة",
+      emoji: "📚",
+      question: "لما كان يطلع لكِ مشروع أو بحث مفاجئ، وش كانت ردة فعلكِ؟",
+      answers: [
+        {
+          text: "أتوتر شوي بعدين أبدع فيه ✨",
+          reply: "وهذا اللي يميزك! مهما كان التحدي، بالنهاية تطلعين منه بشيء يرفع الراس."
+        },
+        {
+          text: "أقسم الشغل بهدوء وأخلصه قبل الوقت 💪",
+          reply: "ما شاء الله عليكِ، تعرفين كيف تحولين الضغط إلى إنجاز. تستاهلين كل النجاح."
+        }
+      ]
+    },
+
+    {
+      title: "المرحلة الثالثة | لحظة الوصول",
+      emoji: "🎓",
+      question: "الحين وأنتِ لابسة روب التخرج، وش أكثر شعور مسيطر عليكِ؟",
+      answers: [
+        {
+          text: "فخر كبير بكل تعب عدّى 🎓",
+          reply: "ومن حقك تفخرين بنفسك! كل خطوة وكل تعب أوصلك للحظة الجميلة هذي."
+        },
+        {
+          text: "حماس لبداية مرحلة جديدة ومشرقة 🚀",
+          reply: "والأجمل إن هذي مو النهاية، هذي بداية حكايات وإنجازات أجمل بإذن الله."
+        }
+      ]
+    }
+  ],
+
+  ending: {
+    title: "مبروك التخرج يا سارة! 🎓",
+    subtitle: "اليوم مو مجرد نهاية مرحلة... اليوم بداية أحلام أكبر.",
+
+    letterTitle: "إلى سارة، خريجتنا الجميلة ♡",
+
+    paragraphs: [
+      "وأخيراً جاء اليوم اللي انتظرناه! اليوم اللي نشوف فيه تعب السنين يتحول إلى فرحة وفخر، ونشوف فيه كل لحظة صعبة وكل اختبار وكل سهر صار ذكرى جميلة تستحق الاحتفال.",
+
+      "يا سارة، يمكن كانت أيام الجامعة مليانة تحديات، ويمكن مرّت عليكِ لحظات حسّيتي فيها إن الطريق طويل، لكنك وصلتي. أثبتي لنفسك قبل أي أحد إنك قادرة تحققين اللي تتمنينه.",
+
+      "أتمنى تكون هذي الشهادة أول إنجازاتك الكثيرة، وإن الأيام الجاية تحمل لك فرص جميلة وأبواب مفتوحة وأحلام تتحقق وحدة وراء الثانية.",
+
+      "ارفعي راسك وافتخري بنفسك، لأنك تستاهلين كل فرحة اليوم، وتستاهلين مستقبلاً يليق بطموحك وقلبك.",
+
+      "مبروك التخرج يا أجمل خريجة، وعقبال ما نحتفل فيكِ بكل نجاح جديد. 🤍"
+    ],
+
+    signature: "بكل الحب والفخر، لكِ أجمل الأمنيات ♡"
+  }
+};
+
+/* =====================================================
+   APP LOGIC
+===================================================== */
+
+let currentStage = 0;
+let selectedAnswer = false;
+let audioContext = null;
+let musicTimer = null;
+let musicEnabled = false;
+
+const $ = id => document.getElementById(id);
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+  $(id).classList.add("active");
+}
+
+function initialize() {
+  $("welcomeTitle").textContent = CONTENT.welcome.title;
+  $("welcomeText").textContent = CONTENT.welcome.text;
+
+  $("endingTitle").textContent = CONTENT.ending.title;
+  $("endingSubtitle").textContent = CONTENT.ending.subtitle;
+  $("letterTitle").textContent = CONTENT.ending.letterTitle;
+  $("signature").textContent = CONTENT.ending.signature;
+
+  $("letterParagraphs").innerHTML = "";
+  CONTENT.ending.paragraphs.forEach(paragraph => {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    $("letterParagraphs").appendChild(p);
+  });
+}
+
+function startJourney() {
+  currentStage = 0;
+  showScreen("journey");
+  renderStage();
+  playTone(550, .12);
+}
+
+function renderStage() {
+  const stage = CONTENT.stages[currentStage];
+
+  selectedAnswer = false;
+
+  $("stageTag").textContent = stage.title;
+  $("stageEmoji").textContent = stage.emoji;
+  $("question").textContent = stage.question;
+  $("progress").style.width = (currentStage / CONTENT.stages.length * 100) + "%";
+
+  $("reply").classList.remove("show");
+  $("reply").textContent = "";
+  $("nextButton").style.display = "none";
+
+  $("answers").innerHTML = "";
+
+  stage.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = answer.text;
+
+    button.addEventListener("click", () => chooseAnswer(index, button));
+
+    $("answers").appendChild(button);
+  });
+}
+
+function chooseAnswer(index, button) {
+  if (selectedAnswer) return;
+
+  selectedAnswer = true;
+
+  document.querySelectorAll(".answer").forEach(answer => {
+    answer.disabled = true;
+  });
+
+  button.classList.add("selected");
+
+  const response = CONTENT.stages[currentStage].answers[index].reply;
+
+  $("reply").textContent = response;
+  $("reply").classList.add("show");
+
+  $("nextButton").style.display = "inline-block";
+
+  playTone(660, .15);
+}
+
+function nextStage() {
+  currentStage++;
+
+  if (currentStage < CONTENT.stages.length) {
+    renderStage();
+    playTone(550, .12);
+  } else {
+    $("progress").style.width = "100%";
+    showScreen("ending");
+    celebrate();
+    startMusic();
+  }
+}
+
+/* =====================================================
+   CELEBRATION
+===================================================== */
+
+function celebrate() {
+  const symbols = ["✦", "✧", "♡", "🎓", "✨"];
+  const colors = ["#d987a5", "#b69bce", "#e8c77d", "#f4cbd8", "#a5c6b5"];
+
+  for (let i = 0; i < 100; i++) {
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.color = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.fontSize = (10 + Math.random() * 15) + "px";
+    piece.style.animationDuration = (3 + Math.random() * 4) + "s";
+    piece.style.animationDelay = Math.random() * 2 + "s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 8000);
+  }
+
+  playTone(700, .15);
+  setTimeout(() => playTone(900, .15), 180);
+  setTimeout(() => playTone(1100, .2), 360);
+}
+
+/* =====================================================
+   SOUND EFFECTS AND BACKGROUND MUSIC
+===================================================== */
+
+function getAudioContext() {
+  if (!audioContext) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    audioContext = new AudioContextClass();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  return audioContext;
+}
+
+function playTone(frequency, duration) {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.08, ctx.currentTime + .02);
+    gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + duration);
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start();
+    oscillator.stop(ctx.currentTime + duration + .03);
+  } catch (error) {
+    console.log("Audio unavailable");
+  }
+}
+
+function startMusic() {
+  if (musicEnabled) return;
+
+  musicEnabled = true;
+  $("musicButton").textContent = "♫ إيقاف الموسيقى";
+
+  const notes = [523, 659, 784, 659, 587, 698, 880, 698];
+  let index = 0;
+
+  musicTimer = setInterval(() => {
+    if (!musicEnabled) return;
+    playTone(notes[index % notes.length], .35);
+    index++;
+  }, 650);
+}
+
+function stopMusic() {
+  musicEnabled = false;
+
+  if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+
+  $("musicButton").textContent = "♫ تشغيل الموسيقى";
+}
+
+function toggleMusic() {
+  if (musicEnabled) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+}
+
+/* =====================================================
+   RESTART
+===================================================== */
+
+function restartJourney() {
+  stopMusic();
+  currentStage = 0;
+  $("progress").style.width = "0%";
+  showScreen("welcome");
+}
+
+initialize();
+</script>
+
+</body>
+</html>
